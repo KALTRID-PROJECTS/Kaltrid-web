@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-obsidian: #000000;
+  --color-graphite: #111111;
+  --color-carbon: #1a1a1a;
+  --color-mist: #e5e5e5;
+  --color-grey: #929292;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --ease-calibrated: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 23rem;
+  --breakpoint-3xl: 112rem;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background: #000;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: #000;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: #fff;
+    color: #000;
+  }
+  :focus-visible {
+    outline: 1.5px solid #fff;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  .container-k {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+  }
+
+  .label-k {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-grey);
+  }
+
+  /* Display type scale — airy Swiss editorial hierarchy, crisp tracking */
+  .display-xl {
+    font-size: clamp(2.25rem, 5.4vw, 5.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+  }
+  .display-lg {
+    font-size: clamp(1.85rem, 3.8vw, 3.5rem);
+    line-height: 1.13;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+  .display-md {
+    font-size: clamp(1.5rem, 2.7vw, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.018em;
+    font-weight: 500;
+  }
+  .lead-k {
+    font-size: clamp(0.975rem, 1.15vw, 1.125rem);
+    line-height: 1.72;
+    color: #b0b0b0;
+    letter-spacing: 0;
+  }
+
+  /* Silver gradient text for emphasis */
+  .text-silver {
+    background: linear-gradient(180deg, #ffffff 0%, #d4d4d4 45%, #7a7a7a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Hairline luminous border surface */
+  .surface-k {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+    border: 1px solid var(--color-line);
+  }
+
+  /* Top edge highlight used on panels */
+  .edge-light {
+    position: relative;
+  }
+  .edge-light::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+    pointer-events: none;
+  }
+
+  /* Architectural background grid */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  }
+
+  /* Cursor-following spotlight (set --mx / --my from JS) */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-calibrated);
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.07),
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  .noise {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  }
+}
+
+/* ───────────────────────── Animations ───────────────────────── */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes pulse-travel {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--travel, 340px));
+    opacity: 0;
+  }
+}
+.rise-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.rise-line > span {
+  display: block;
+  animation: rise 1.15s var(--ease-calibrated) both;
+  animation-delay: var(--d, 0ms);
+}
+.fade-up {
+  animation: fade-up 1s var(--ease-calibrated) both;
+  animation-delay: var(--d, 0ms);
+}
+.animate-pulse-travel {
+  animation: pulse-travel 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.animate-flow {
+  animation: flow-dash 1.6s linear infinite;
+}
+.animate-drift {
+  animation: drift 7s ease-in-out infinite;
+}
+.animate-sweep {
+  animation: sweep 6s var(--ease-calibrated) infinite;
+}
+.paused,
+.paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
