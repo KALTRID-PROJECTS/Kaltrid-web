@@ -5,15 +5,15 @@ import { useReducedMotion } from "motion/react";
 import { heroLayers } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
-/* Isometric geometry (viewBox units) — spacious vertical rhythm & legible labels */
-const VB_W = 630;
-const VB_H = 560;
-const CX = 210;
-const W = 160;
-const H = 78;
+/* Tight, balanced isometric geometry so planes fill the frame cleanly on both mobile & desktop */
+const VB_W = 580;
+const VB_H = 510;
+const CX = 196;
+const W = 152;
+const H = 74;
 const T = 7;
-const Y0 = 108;
-const GAP = 68;
+const Y0 = 96;
+const GAP = 63;
 
 const lerp = (a: number[], b: number[], t: number) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const pts = (arr: number[][]) => arr.map((p) => p.join(",")).join(" ");
@@ -46,17 +46,25 @@ export function HeroSystem() {
     <div
       ref={ref}
       className={cn(
-        "relative select-none max-lg:border max-lg:border-white/[0.08] max-lg:bg-graphite/40 max-lg:px-4 max-lg:pb-5 max-lg:pt-4",
+        "relative select-none max-lg:edge-light max-lg:overflow-hidden max-lg:border max-lg:border-white/[0.09] max-lg:bg-gradient-to-b max-lg:from-graphite/80 max-lg:to-black/80 max-lg:p-5 sm:max-lg:p-7",
         !inView && "paused"
       )}
     >
+      {/* Mobile card header */}
+      <div className="mb-3 flex items-center justify-between lg:hidden">
+        <span className="label-k text-white/60">Connected System</span>
+        <span className="font-mono text-[0.65rem] tracking-[0.16em] text-white/45">
+          {String(active + 1).padStart(2, "0")} / 0{heroLayers.length}
+        </span>
+      </div>
+
       {/* Soft atmospheric silver halo */}
       <div
         aria-hidden
         className="pointer-events-none absolute left-[38%] top-[44%] size-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.11),transparent)]"
       />
 
-      <div className="mx-auto w-full max-w-[330px] xs:max-w-[360px] sm:max-w-[440px] lg:max-w-none">
+      <div className="mx-auto w-full max-w-[440px] lg:max-w-none">
         <svg
           viewBox={`0 0 ${VB_W} ${VB_H}`}
           className="relative w-full overflow-visible"
@@ -66,19 +74,19 @@ export function HeroSystem() {
         >
           <defs>
             <linearGradient id="hs-top" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#fff" stopOpacity="0.13" />
+              <stop offset="0" stopColor="#fff" stopOpacity="0.14" />
               <stop offset="0.55" stopColor="#fff" stopOpacity="0.03" />
               <stop offset="1" stopColor="#fff" stopOpacity="0.08" />
             </linearGradient>
             <linearGradient id="hs-top-active" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#fff" stopOpacity="0.32" />
+              <stop offset="0" stopColor="#fff" stopOpacity="0.34" />
               <stop offset="0.55" stopColor="#fff" stopOpacity="0.08" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0.16" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0.18" />
             </linearGradient>
             <linearGradient id="hs-spine" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#fff" stopOpacity="0" />
-              <stop offset="0.12" stopColor="#fff" stopOpacity="0.75" />
-              <stop offset="0.88" stopColor="#fff" stopOpacity="0.75" />
+              <stop offset="0.12" stopColor="#fff" stopOpacity="0.8" />
+              <stop offset="0.88" stopColor="#fff" stopOpacity="0.8" />
               <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
             <radialGradient id="hs-node">
@@ -138,7 +146,7 @@ export function HeroSystem() {
                 <polygon
                   points={pts([Tp, R, B, L])}
                   fill={isActive ? "url(#hs-top-active)" : "url(#hs-top)"}
-                  stroke={isActive ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.22)"}
+                  stroke={isActive ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.24)"}
                   strokeWidth={isActive ? 1.3 : 1}
                   style={{ transition: "stroke 500ms" }}
                 />
@@ -150,7 +158,7 @@ export function HeroSystem() {
                     x2={b[0]}
                     y2={b[1]}
                     stroke="#fff"
-                    strokeOpacity={isActive ? 0.14 : 0.05}
+                    strokeOpacity={isActive ? 0.14 : 0.055}
                     strokeWidth="1"
                   />
                 ))}
@@ -164,32 +172,32 @@ export function HeroSystem() {
                   strokeWidth={isActive ? 1.3 : 1}
                 />
                 <line
-                  x1={R[0] + 8}
+                  x1={R[0] + 7}
                   y1={y}
-                  x2={R[0] + 44}
+                  x2={R[0] + 38}
                   y2={y}
                   stroke="#fff"
-                  strokeOpacity={isActive ? 0.85 : 0.25}
+                  strokeOpacity={isActive ? 0.85 : 0.28}
                   strokeWidth="1"
                 />
                 <circle cx={R[0]} cy={y} r={isActive ? 3 : 2} fill="#fff" fillOpacity={isActive ? 1 : 0.5} />
                 <text
-                  x={R[0] + 56}
+                  x={R[0] + 48}
                   y={y - 7}
                   className="font-mono"
-                  fontSize="11"
+                  fontSize="11.5"
                   letterSpacing="2.2"
-                  fill={isActive ? "#d4d4d4" : "#787878"}
+                  fill={isActive ? "#d4d4d4" : "#808080"}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </text>
                 <text
-                  x={R[0] + 56}
+                  x={R[0] + 48}
                   y={y + 13}
-                  fontSize="18"
+                  fontSize="18.5"
                   fontWeight={isActive ? 500 : 400}
                   letterSpacing="0"
-                  fill={isActive ? "#fff" : "rgba(255,255,255,0.5)"}
+                  fill={isActive ? "#fff" : "rgba(255,255,255,0.52)"}
                   style={{ transition: "fill 500ms" }}
                 >
                   {l.label}
@@ -249,7 +257,6 @@ export function HeroSystem() {
           </div>
         </div>
 
-        {/* Compact step indicator on mobile (replaces cluttered pill row) */}
         <div className="flex shrink-0 items-center gap-1.5 pt-1 lg:hidden" role="tablist" aria-label="Select system layer">
           {heroLayers.map((l, i) => {
             const isActive = i === active;
