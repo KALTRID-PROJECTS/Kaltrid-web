@@ -6,9 +6,9 @@ import { problems } from "@/lib/content";
 
 export function Problem() {
   return (
-    <section id="problem" className="relative border-t border-white/[0.07] py-20 sm:py-28 lg:py-36" aria-labelledby="problem-title">
-      <div className="container-k grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
+    <section id="problem" className="relative overflow-x-clip border-t border-white/[0.07] py-16 sm:py-28 lg:py-36" aria-labelledby="problem-title">
+      <div className="container-k grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="min-w-0 lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <SectionHeader
               index="02"
@@ -25,7 +25,7 @@ export function Problem() {
         </div>
 
         {/* Mobile: swipeable symptom cards */}
-        <div className="md:hidden">
+        <div className="min-w-0 md:hidden">
           <p className="label-k mb-5">Sound familiar?</p>
           <Rail count={problems.length} label="Common operational problems">
             {problems.map((p, i) => (
@@ -48,7 +48,7 @@ export function Problem() {
         </div>
 
         {/* Tablet & desktop: editorial list */}
-        <ol className="max-md:hidden lg:col-span-7 lg:pl-4">
+        <ol className="min-w-0 max-md:hidden lg:col-span-7 lg:pl-4">
           {problems.map((p, i) => (
             <li key={p.title} className="group relative border-t border-white/[0.08] last:border-b">
               <Reveal delay={i * 0.04} className="grid gap-5 py-8 sm:grid-cols-[4.5rem_1fr] md:py-10">

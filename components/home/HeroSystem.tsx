@@ -67,7 +67,7 @@ export function HeroSystem() {
       <div className="mx-auto w-full max-w-[440px] lg:max-w-none">
         <svg
           viewBox={`0 0 ${VB_W} ${VB_H}`}
-          className="relative w-full overflow-visible"
+          className="relative block h-auto w-full max-w-full"
           role="group"
           aria-label="Connected business system: customers, commerce, operations, automation, intelligence and data layers"
           onMouseLeave={() => setPaused(false)}
@@ -238,18 +238,18 @@ export function HeroSystem() {
 
       {/* Live readout + sleek minimal step dots on mobile */}
       <div
-        className="relative mt-4 flex items-start justify-between gap-4 border-t border-white/10 pt-4 lg:ml-[4%] lg:mt-3 lg:max-w-md lg:pt-5"
+        className="relative mt-4 flex flex-col gap-3.5 border-t border-white/10 pt-4 lg:ml-[4%] lg:mt-3 lg:max-w-md lg:pt-5"
         aria-live="polite"
       >
         <div className="flex items-start gap-3.5">
           <span className="label-k mt-0.5 text-white/90">{String(active + 1).padStart(2, "0")}</span>
-          <div className="min-h-[3.5rem]">
+          <div className="min-h-[3.25rem] flex-1">
             <p key={layer.id} className="fade-up text-sm font-medium text-white">
               {layer.label}
             </p>
             <p
               key={`${layer.id}-t`}
-              className="fade-up mt-1 text-xs leading-relaxed text-grey sm:text-sm"
+              className="fade-up mt-1 text-[0.8125rem] leading-relaxed text-grey sm:text-sm"
               style={{ ["--d" as string]: "80ms" }}
             >
               {layer.text}
@@ -257,7 +257,7 @@ export function HeroSystem() {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 pt-1 lg:hidden" role="tablist" aria-label="Select system layer">
+        <div className="flex items-center justify-center gap-1.5 lg:hidden" role="tablist" aria-label="Select system layer">
           {heroLayers.map((l, i) => {
             const isActive = i === active;
             return (

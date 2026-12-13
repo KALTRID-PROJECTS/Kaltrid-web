@@ -16,7 +16,7 @@ type Props = {
 
 /**
  * Mobile: a swipeable, snap-scrolling rail of cards with a live progress indicator.
- * Desktop: falls back to a regular grid. One markup, two behaviours.
+ * Desktop: falls back to a regular grid. Bounded with min-w-0 so it never expands a parent grid.
  */
 export function Rail({ children, count, until = "md", gridClassName, className, label }: Props) {
   const ref = useRef<HTMLUListElement>(null);
@@ -33,13 +33,13 @@ export function Rail({ children, count, until = "md", gridClassName, className, 
   const isMd = until === "md";
 
   return (
-    <div className={className}>
+    <div className={cn("min-w-0 max-w-full", className)}>
       <ul
         ref={ref}
         onScroll={onScroll}
         aria-label={label}
         className={cn(
-          "no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain",
+          "no-scrollbar flex min-w-0 snap-x snap-mandatory gap-3.5 overflow-x-auto overscroll-x-contain",
           isMd
             ? "max-md:rail-bleed md:grid md:gap-px md:overflow-visible"
             : "max-lg:rail-bleed lg:grid lg:gap-px lg:overflow-visible",
@@ -49,7 +49,7 @@ export function Rail({ children, count, until = "md", gridClassName, className, 
         {children}
       </ul>
 
-      <div className={cn("mt-6 flex items-center gap-4", isMd ? "md:hidden" : "lg:hidden")} aria-hidden>
+      <div className={cn("mt-5 flex items-center gap-4", isMd ? "md:hidden" : "lg:hidden")} aria-hidden>
         <span className="font-mono text-[0.7rem] tabular-nums tracking-[0.14em] text-white">
           {String(index + 1).padStart(2, "0")}
           <span className="text-white/35"> / {String(count).padStart(2, "0")}</span>
@@ -66,7 +66,7 @@ export function Rail({ children, count, until = "md", gridClassName, className, 
   );
 }
 
-/** Card wrapper for Rail items — sized for swiping on mobile, auto in grid mode. */
+/** Card wrapper for Rail items — viewport-proportioned on mobile so next card peeks cleanly. */
 export function RailItem({
   children,
   className,
@@ -80,7 +80,9 @@ export function RailItem({
     <li
       className={cn(
         "shrink-0 snap-start",
-        until === "md" ? "w-[82%] xs:w-[76%] sm:w-[58%] md:w-auto" : "w-[82%] xs:w-[76%] sm:w-[52%] lg:w-auto",
+        until === "md"
+          ? "w-[80vw] max-w-[310px] sm:w-[330px] sm:max-w-none md:w-auto"
+          : "w-[80vw] max-w-[310px] sm:w-[330px] sm:max-w-none lg:w-auto",
         className
       )}
     >

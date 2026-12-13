@@ -9,7 +9,7 @@ import { solutions } from "@/lib/content";
 
 export function Engineer() {
   return (
-    <section id="solutions" className="relative border-t border-white/[0.07] py-20 sm:py-28 lg:py-36" aria-labelledby="engineer-title">
+    <section id="solutions" className="relative overflow-x-clip border-t border-white/[0.07] py-16 sm:py-28 lg:py-36" aria-labelledby="engineer-title">
       <div className="container-k">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeader

@@ -60,6 +60,10 @@
     overflow-x: clip;
     min-height: 100dvh;
   }
+  /* Prevent CSS Grid children (e.g. horizontal swipe rails / SVGs) from ever blowing out mobile column width */
+  .grid > * {
+    min-width: 0;
+  }
   ::selection {
     background: #fff;
     color: #000;

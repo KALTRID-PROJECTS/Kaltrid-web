@@ -15,8 +15,8 @@ export function BrandEquation({ className }: { className?: string }) {
             {i === 1 && (
               <div className="grid place-items-center bg-black px-3 font-mono text-lg text-white/50 sm:px-4 sm:text-xl md:px-5">+</div>
             )}
-            <div className="bg-black p-4 sm:p-6 md:p-8">
-              <p className="text-base font-medium uppercase tracking-[0.12em] text-white sm:text-xl md:text-2xl">{p.word}</p>
+            <div className="min-w-0 bg-black p-3.5 sm:p-6 md:p-8">
+              <p className="text-sm font-medium uppercase tracking-[0.1em] text-white xs:text-base sm:text-xl sm:tracking-[0.12em] md:text-2xl">{p.word}</p>
               <p className="mt-1.5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-white/45 sm:hidden">{p.short}</p>
               <p className="mt-3 text-sm leading-[1.7] text-grey max-sm:hidden">{p.text}</p>
             </div>
@@ -36,7 +36,7 @@ export function BrandEquation({ className }: { className?: string }) {
 
 export function AboutPreview() {
   return (
-    <section className="relative border-t border-white/[0.07] py-20 sm:py-28 lg:py-36" aria-labelledby="about-title">
+    <section className="relative overflow-x-clip border-t border-white/[0.07] py-16 sm:py-28 lg:py-36" aria-labelledby="about-title">
       <div className="container-k grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="relative order-last lg:order-first lg:col-span-5">
           <div className="relative aspect-[16/10] overflow-hidden border border-white/[0.08] bg-graphite sm:aspect-[4/3] lg:aspect-[4/5]">

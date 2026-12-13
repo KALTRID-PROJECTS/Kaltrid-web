@@ -6,11 +6,11 @@ import { cn } from "@/lib/cn";
 
 /* Five everyday tools — scattered (before) vs. connected through one system (after). */
 const nodes = [
-  { label: "Spreadsheets", before: [78, 60], after: [66, 108] },
-  { label: "Inbox", before: [284, 48], after: [294, 108] },
-  { label: "Chat", before: [196, 134], after: [180, 38] },
-  { label: "Store", before: [70, 236], after: [98, 254] },
-  { label: "Accounts", before: [288, 226], after: [262, 254] },
+  { label: "Spreadsheets", before: [82, 60], after: [68, 108] },
+  { label: "Inbox", before: [282, 48], after: [292, 108] },
+  { label: "Chat", before: [194, 136], after: [180, 38] },
+  { label: "Store", before: [76, 236], after: [98, 254] },
+  { label: "Accounts", before: [284, 226], after: [262, 254] },
 ];
 const brokenLinks = [
   [0, 1],
@@ -21,7 +21,7 @@ const brokenLinks = [
   [3, 4],
 ];
 const HUB = [180, 150];
-const NW = 94;
+const NW = 108;
 const NH = 28;
 
 export function SystemShift() {
@@ -57,7 +57,7 @@ export function SystemShift() {
   };
 
   return (
-    <div ref={ref} className="edge-light relative overflow-hidden border border-white/[0.09] bg-gradient-to-b from-graphite/80 to-black">
+    <div ref={ref} className="edge-light relative w-full max-w-full overflow-hidden border border-white/[0.09] bg-gradient-to-b from-graphite/80 to-black">
       <div
         aria-hidden
         className={cn(
@@ -98,7 +98,8 @@ export function SystemShift() {
         </div>
       </div>
 
-      <svg viewBox="0 0 360 300" className="relative block w-full" role="img" aria-label={connected ? "Five business tools connected through one central system" : "Five business tools disconnected, linked only by manual work"}>
+      <div className="px-2 py-2 sm:px-3">
+        <svg viewBox="0 0 360 300" className="relative block h-auto w-full max-w-full" role="img" aria-label={connected ? "Five business tools connected through one central system" : "Five business tools disconnected, linked only by manual work"}>
         {/* BEFORE: broken links */}
         <g className="transition-opacity duration-300" style={{ opacity: connected ? 0 : 1 }}>
           {brokenLinks.map(([a, b], i) => {
@@ -178,14 +179,15 @@ export function SystemShift() {
                 strokeOpacity={connected ? 0.6 : 0.22}
                 style={{ transition: "stroke-opacity 600ms" }}
               />
-              <circle cx="14" cy={NH / 2} r="2.5" fill="#fff" fillOpacity={connected ? 1 : 0.3} style={{ transition: "fill-opacity 600ms" }} />
-              <text x={NW / 2 + 6} y={NH / 2 + 4} textAnchor="middle" fontSize="10.5" fill={connected ? "#fff" : "#a3a3a3"} className="font-mono" letterSpacing="0.4">
+              <circle cx="12" cy={NH / 2} r="2.2" fill="#fff" fillOpacity={connected ? 1 : 0.35} style={{ transition: "fill-opacity 600ms" }} />
+              <text x={NW / 2 + 6} y={NH / 2 + 3.5} textAnchor="middle" fontSize="9.5" fill={connected ? "#fff" : "#a3a3a3"} className="font-mono" letterSpacing="0.3">
                 {n.label}
               </text>
             </g>
           );
         })}
       </svg>
+      </div>
 
       <p className="relative min-h-[3.25rem] border-t border-white/[0.08] px-4 py-3.5 text-[0.8125rem] leading-relaxed text-white/70 sm:px-5" aria-live="polite">
         {connected ? (

@@ -27,7 +27,7 @@ export default async function HomePage() {
       <Thinking />
       <Engineer />
 
-      <section id="industries" className="border-t border-white/[0.07] py-20 sm:py-28 lg:py-36" aria-labelledby="industries-title">
+      <section id="industries" className="overflow-x-clip border-t border-white/[0.07] py-16 sm:py-28 lg:py-36" aria-labelledby="industries-title">
         <div className="container-k">
           <SectionHeader
             index="05"
@@ -72,7 +72,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="process" className="border-t border-white/[0.07] py-20 sm:py-28 lg:py-36" aria-labelledby="process-title">
+      <section id="process" className="overflow-x-clip border-t border-white/[0.07] py-16 sm:py-28 lg:py-36" aria-labelledby="process-title">
         <div className="container-k">
           <SectionHeader
             index="07"
@@ -87,7 +87,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="work" className="border-t border-white/[0.07] py-20 sm:py-28 lg:py-36" aria-labelledby="work-title">
+      <section id="work" className="overflow-x-clip border-t border-white/[0.07] py-16 sm:py-28 lg:py-36" aria-labelledby="work-title">
         <div className="container-k">
           <SectionHeader
             index="08"
