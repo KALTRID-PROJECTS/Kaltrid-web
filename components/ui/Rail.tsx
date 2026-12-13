@@ -1,0 +1,90 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { cn } from "@/lib/cn";
+
+type Props = {
+  children: React.ReactNode;
+  count: number;
+  /** Breakpoint at which the rail turns into a normal grid. */
+  until?: "md" | "lg";
+  /** Grid classes applied from the breakpoint upward (e.g. "md:grid-cols-3"). */
+  gridClassName?: string;
+  className?: string;
+  label: string;
+};
+
+/**
+ * Mobile: a swipeable, snap-scrolling rail of cards with a live progress indicator.
+ * Desktop: falls back to a regular grid. One markup, two behaviours.
+ */
+export function Rail({ children, count, until = "md", gridClassName, className, label }: Props) {
+  const ref = useRef<HTMLUListElement>(null);
+  const [index, setIndex] = useState(0);
+
+  function onScroll() {
+    const el = ref.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const p = max > 0 ? el.scrollLeft / max : 0;
+    setIndex(Math.round(p * (count - 1)));
+  }
+
+  const isMd = until === "md";
+
+  return (
+    <div className={className}>
+      <ul
+        ref={ref}
+        onScroll={onScroll}
+        aria-label={label}
+        className={cn(
+          "no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain",
+          isMd
+            ? "max-md:rail-bleed md:grid md:gap-px md:overflow-visible"
+            : "max-lg:rail-bleed lg:grid lg:gap-px lg:overflow-visible",
+          gridClassName
+        )}
+      >
+        {children}
+      </ul>
+
+      <div className={cn("mt-6 flex items-center gap-4", isMd ? "md:hidden" : "lg:hidden")} aria-hidden>
+        <span className="font-mono text-[0.7rem] tabular-nums tracking-[0.14em] text-white">
+          {String(index + 1).padStart(2, "0")}
+          <span className="text-white/35"> / {String(count).padStart(2, "0")}</span>
+        </span>
+        <span className="relative h-px flex-1 overflow-hidden bg-white/12">
+          <span
+            className="absolute inset-y-0 left-0 bg-white transition-[width] duration-500 ease-[var(--ease-calibrated)]"
+            style={{ width: `${((index + 1) / count) * 100}%` }}
+          />
+        </span>
+        <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-white/40">Swipe</span>
+      </div>
+    </div>
+  );
+}
+
+/** Card wrapper for Rail items — sized for swiping on mobile, auto in grid mode. */
+export function RailItem({
+  children,
+  className,
+  until = "md",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  until?: "md" | "lg";
+}) {
+  return (
+    <li
+      className={cn(
+        "shrink-0 snap-start",
+        until === "md" ? "w-[82%] xs:w-[76%] sm:w-[58%] md:w-auto" : "w-[82%] xs:w-[76%] sm:w-[52%] lg:w-auto",
+        className
+      )}
+    >
+      {children}
+    </li>
+  );
+}

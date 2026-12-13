@@ -34,30 +34,48 @@ export function SystemArchitecture() {
                 )}
               >
                 {on && <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />}
-                <div className="flex flex-col gap-4 p-5 sm:p-6">
+                <div className="flex flex-col p-5 sm:p-6">
                   <div className="flex items-center gap-4">
                     <span className={cn("w-6 shrink-0 font-mono text-xs transition-colors", on ? "text-white" : "text-grey")}>{l.index}</span>
-                    <span className={cn("text-base font-medium leading-snug tracking-[-0.015em] transition-colors sm:text-lg", on ? "text-white" : "text-white/70")}>
+                    <span className={cn("flex-1 text-base font-medium leading-snug tracking-[-0.015em] transition-colors sm:text-lg", on ? "text-white" : "text-white/70")}>
                       {l.title}
                     </span>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-1.5 shrink-0 rounded-full transition-all duration-500 lg:hidden",
+                        active === l.id ? "bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]" : "bg-white/20"
+                      )}
+                    />
                   </div>
-                  <ul className="flex flex-wrap gap-2 pl-10">
-                    {l.modules.map((m) => (
-                      <li
-                        key={m}
-                        className={cn(
-                          "rounded-full border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] transition-colors duration-500",
-                          on ? "border-white/30 text-white/90" : "border-white/[0.08] text-white/45"
-                        )}
-                      >
-                        {m}
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Mobile: only the active layer expands */}
+                  <div
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-calibrated)] lg:grid-rows-[1fr] lg:opacity-100",
+                      active === l.id ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pl-10 pt-3 text-sm leading-relaxed text-white/60 lg:hidden">{l.text}</p>
+                      <ul className="flex flex-wrap gap-2 pl-10 pt-4">
+                        {l.modules.map((m) => (
+                          <li
+                            key={m}
+                            className={cn(
+                              "rounded-full border px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] transition-colors duration-500",
+                              on ? "border-white/30 text-white/90" : "border-white/[0.08] text-white/45"
+                            )}
+                          >
+                            {m}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </button>
               {i < systemLayers.length - 1 && (
-                <div aria-hidden className="relative mx-auto h-9 w-px md:h-10">
+                <div aria-hidden className="relative mx-auto h-6 w-px md:h-10">
                   <svg className="absolute left-1/2 top-0 h-full w-3 -translate-x-1/2 overflow-visible" viewBox="0 0 12 40" preserveAspectRatio="none">
                     <line x1="6" y1="0" x2="6" y2="40" stroke="#fff" strokeOpacity="0.4" strokeDasharray="2 4" className="animate-flow" />
                   </svg>
@@ -69,8 +87,8 @@ export function SystemArchitecture() {
         })}
       </ol>
 
-      {/* Explanation + capabilities */}
-      <div className="lg:col-span-5">
+      {/* Explanation + capabilities (desktop) */}
+      <div className="hidden lg:col-span-5 lg:block">
         <div className="lg:sticky lg:top-32">
           <div className="min-h-[9.5rem] border-l border-white/20 pl-6" aria-live="polite">
             <AnimatePresence mode="wait">

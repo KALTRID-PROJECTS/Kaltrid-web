@@ -5,6 +5,7 @@ import { Problem } from "@/components/home/Problem";
 import { Thinking } from "@/components/home/Thinking";
 import { Engineer } from "@/components/home/Engineer";
 import { IndustriesExplorer } from "@/components/home/IndustriesExplorer";
+import { IndustriesRail } from "@/components/home/IndustriesRail";
 import { SystemArchitecture } from "@/components/home/SystemArchitecture";
 import { ProcessTimeline } from "@/components/home/ProcessTimeline";
 import { AboutPreview } from "@/components/home/About";
@@ -33,11 +34,15 @@ export default async function HomePage() {
             label="Industries"
             title={<span id="industries-title">Different industries. Different problems. Precisely engineered systems.</span>}
             lead="Every sector has its own operational patterns. These are the challenges we design for — and the kinds of systems that address them."
+            mobileLead={false}
           />
-          <div className="mt-12 sm:mt-16 md:mt-20">
+          <div className="mt-10 lg:hidden">
+            <IndustriesRail />
+          </div>
+          <div className="mt-20 hidden lg:block">
             <IndustriesExplorer />
           </div>
-          <p className="mt-10 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-white/35">
+          <p className="mt-8 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-white/35 sm:mt-10 sm:text-[0.6875rem]">
             Typical challenges and possible systems — not a list of past clients.
           </p>
         </div>
@@ -52,6 +57,7 @@ export default async function HomePage() {
               label="Our System"
               title={<span id="system-title">One connected system. Designed around your business.</span>}
               lead="Customer experiences, internal tools, automations and data shouldn't be separate projects. We design them as layers of one system — each feeding the next."
+              mobileLead={false}
             />
             <Reveal className="shrink-0">
               <Link href="/our-system" className="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
@@ -60,7 +66,7 @@ export default async function HomePage() {
               </Link>
             </Reveal>
           </div>
-          <div className="mt-12 sm:mt-16 md:mt-20">
+          <div className="mt-10 sm:mt-16 md:mt-20">
             <SystemArchitecture />
           </div>
         </div>
@@ -73,8 +79,9 @@ export default async function HomePage() {
             label="How We Work"
             title={<span id="process-title">From business problem to engineered system.</span>}
             lead="A clear, staged process — so you always know what is happening, what comes next and why."
+            mobileLead={false}
           />
-          <div className="mt-12 sm:mt-16 md:mt-24">
+          <div className="mt-10 sm:mt-16 md:mt-24">
             <ProcessTimeline />
           </div>
         </div>
@@ -87,7 +94,7 @@ export default async function HomePage() {
             label="Work"
             title={<span id="work-title">Technology should demonstrate what it can solve.</span>}
           />
-          <div className="mt-14 md:mt-16">
+          <div className="mt-10 md:mt-16">
             {projects.length > 0 ? <ProjectGrid projects={projects.slice(0, 4)} /> : <WorkCapabilities />}
           </div>
         </div>

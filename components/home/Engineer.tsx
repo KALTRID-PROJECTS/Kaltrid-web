@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SpotlightGroup } from "@/components/ui/SpotlightGroup";
 import { CloudImage } from "@/components/media/CloudImage";
 import { Reveal } from "@/components/ui/Reveal";
+import { Rail, RailItem } from "@/components/ui/Rail";
 import { solutions } from "@/lib/content";
 
 export function Engineer() {
@@ -16,6 +17,7 @@ export function Engineer() {
             label="What We Engineer"
             title={<span id="engineer-title">Six disciplines. One connected way of building.</span>}
             lead="Each discipline solves a different class of problem. Together, they form the systems that let a business operate as one."
+            mobileLead={false}
           />
           <Reveal className="shrink-0">
             <Link href="/solutions" className="group inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white">
@@ -25,7 +27,44 @@ export function Engineer() {
           </Reveal>
         </div>
 
-        <SpotlightGroup className="mt-16 md:mt-20">
+        {/* Mobile: photographic swipe cards */}
+        <div className="mt-10 md:hidden">
+          <Rail count={solutions.length} label="What we engineer">
+            {solutions.map((s) => (
+              <RailItem key={s.slug}>
+                <Link
+                  href={`/solutions/${s.slug}`}
+                  className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden border border-white/[0.1] bg-graphite p-5"
+                >
+                  <div aria-hidden className="absolute inset-0">
+                    <CloudImage name={s.image} sizes="80vw" className="opacity-75" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10" />
+                  </div>
+                  <div className="relative flex items-center justify-between">
+                    <span className="rounded-full border border-white/20 bg-black/50 px-2.5 py-1 font-mono text-[0.65rem] tracking-[0.14em] text-white/85 backdrop-blur-sm">
+                      {s.index}
+                    </span>
+                    <span className="grid size-9 place-items-center rounded-full bg-white text-black">
+                      <ArrowUpRight className="size-4" strokeWidth={1.75} />
+                    </span>
+                  </div>
+                  <div className="relative">
+                    <h3 className="text-[1.6rem] font-medium leading-[1.12] tracking-[-0.02em] text-white">{s.title}</h3>
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {s.tags.map((t) => (
+                        <li key={t} className="rounded-full border border-white/20 bg-black/40 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/75">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Link>
+              </RailItem>
+            ))}
+          </Rail>
+        </div>
+
+        <SpotlightGroup className="mt-16 max-md:hidden md:mt-20">
           <ul className="grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
             {solutions.map((s) => (
               <li key={s.slug} className="bg-black">

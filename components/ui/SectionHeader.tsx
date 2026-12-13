@@ -10,9 +10,21 @@ type Props = {
   align?: "left" | "center";
   as?: "h1" | "h2";
   size?: "lg" | "md";
+  /** Hide the lead paragraph on small screens to keep mobile visual-first. */
+  mobileLead?: boolean;
 };
 
-export function SectionHeader({ label, index, title, lead, className, align = "left", as = "h2", size = "lg" }: Props) {
+export function SectionHeader({
+  label,
+  index,
+  title,
+  lead,
+  className,
+  align = "left",
+  as = "h2",
+  size = "lg",
+  mobileLead = true,
+}: Props) {
   const H = as;
   return (
     <Reveal className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
@@ -22,7 +34,11 @@ export function SectionHeader({ label, index, title, lead, className, align = "l
         <span>{label}</span>
       </p>
       <H className={cn("mt-5 text-balance text-white", size === "lg" ? "display-lg" : "display-md")}>{title}</H>
-      {lead && <p className={cn("lead-k mt-5 max-w-2xl text-pretty", align === "center" && "mx-auto")}>{lead}</p>}
+      {lead && (
+        <p className={cn("lead-k mt-5 max-w-2xl text-pretty", align === "center" && "mx-auto", !mobileLead && "max-md:hidden")}>
+          {lead}
+        </p>
+      )}
     </Reveal>
   );
 }

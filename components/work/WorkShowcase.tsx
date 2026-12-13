@@ -58,26 +58,26 @@ const capabilities = [
 export function WorkCapabilities() {
   return (
     <div>
-      <Reveal className="grid gap-6 border-y border-white/[0.08] py-10 md:grid-cols-12 md:gap-10 md:py-12">
+      <Reveal className="grid gap-4 border-y border-white/[0.08] py-7 md:grid-cols-12 md:gap-10 md:py-12">
         <p className="label-k pt-1.5 md:col-span-3">A note on our work</p>
-        <p className="text-pretty text-base leading-[1.75] text-white/80 md:col-span-9 md:text-lg">
-          Our first case studies are being prepared. We publish only real projects with approved visuals — so instead of
+        <p className="text-pretty text-base leading-[1.7] text-white/80 md:col-span-9 md:text-lg md:leading-[1.75]">
+          Our first case studies are being prepared. We publish only real projects with approved visuals<span className="max-md:hidden"> — so instead of
           placeholders, here is exactly how every Kaltrid project will be documented, and the kinds of systems we are
-          equipped to engineer.
+          equipped to engineer</span>.
         </p>
       </Reveal>
 
-      <div className="mt-16 grid gap-16 lg:grid-cols-12">
+      <div className="mt-12 grid gap-12 md:mt-16 md:gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="label-k mb-8">Anatomy of a Kaltrid project</p>
-          <ol className="space-y-0">
+          <p className="label-k mb-5 md:mb-8">Anatomy of a Kaltrid project</p>
+          <ol className="grid grid-cols-2 gap-px border border-white/[0.08] bg-white/[0.08] md:block md:border-0 md:bg-transparent">
             {anatomy.map((a, i) => (
-              <li key={a.k} className="border-t border-white/[0.08] py-6 last:border-b">
-                <Reveal delay={i * 0.05} className="grid grid-cols-[3rem_1fr] gap-3">
-                  <span className="font-mono text-xs pt-1 text-grey">{a.k}</span>
+              <li key={a.k} className="bg-black p-4 md:border-t md:border-white/[0.08] md:p-0 md:py-6 md:last:border-b">
+                <Reveal delay={i * 0.05} className="grid gap-3 md:grid-cols-[3rem_1fr]">
+                  <span className="font-mono text-xs text-grey md:pt-1">{a.k}</span>
                   <div>
-                    <h3 className="text-lg font-medium leading-snug tracking-[-0.015em] text-white">{a.t}</h3>
-                    <p className="mt-2 text-sm leading-[1.7] text-grey">{a.d}</p>
+                    <h3 className="text-[0.9375rem] font-medium leading-snug tracking-[-0.015em] text-white md:text-lg">{a.t}</h3>
+                    <p className="mt-2 text-sm leading-[1.7] text-grey max-md:hidden">{a.d}</p>
                   </div>
                 </Reveal>
               </li>
@@ -86,13 +86,16 @@ export function WorkCapabilities() {
         </div>
 
         <div className="lg:col-span-7">
-          <p className="label-k mb-8">Systems we are equipped to build</p>
-          <ul className="grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2">
+          <p className="label-k mb-5 md:mb-8">Systems we are equipped to build</p>
+          <ul className="grid grid-cols-2 gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08]">
             {capabilities.map((c, i) => (
-              <li key={c.t} className="group bg-black p-7 transition-colors duration-500 hover:bg-graphite md:p-8">
-                <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-white/40">Capability {String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 text-lg font-medium leading-snug tracking-[-0.015em] text-white">{c.t}</h3>
-                <p className="mt-2.5 text-sm leading-[1.7] text-grey">{c.d}</p>
+              <li key={c.t} className="group bg-black p-4 transition-colors duration-500 hover:bg-graphite sm:p-7 md:p-8">
+                <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-white/40 sm:text-[0.65rem]">
+                  <span className="max-sm:hidden">Capability </span>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-[0.9375rem] font-medium leading-snug tracking-[-0.015em] text-white sm:mt-5 sm:text-lg">{c.t}</h3>
+                <p className="mt-2.5 text-sm leading-[1.7] text-grey max-sm:hidden">{c.d}</p>
               </li>
             ))}
           </ul>

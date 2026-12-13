@@ -2,8 +2,12 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "motion/react";
+import { ScanSearch, Layers3, Waypoints } from "lucide-react";
 import { thinking } from "@/lib/content";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Rail, RailItem } from "@/components/ui/Rail";
+
+const icons = [ScanSearch, Layers3, Waypoints];
 
 export function Thinking() {
   const ref = useRef<HTMLDivElement>(null);
@@ -20,9 +24,39 @@ export function Thinking() {
           label="Our Thinking"
           title={<span id="thinking-title">Understand the problem before engineering the solution.</span>}
           lead="We begin with how your business actually works. Then we identify what needs to change, what needs to connect and what should be automated."
+          mobileLead={false}
         />
 
-        <div ref={ref} className="relative mt-16 md:mt-24">
+        {/* Mobile: three swipeable method cards */}
+        <div className="mt-10 md:hidden">
+          <Rail count={thinking.length} label="Our method">
+            {thinking.map((t, i) => {
+              const Icon = icons[i];
+              return (
+                <RailItem key={t.index}>
+                  <article className="edge-light relative flex h-full min-h-[19rem] flex-col justify-between overflow-hidden border border-white/[0.09] bg-gradient-to-b from-graphite to-black p-6">
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -right-3 -top-6 select-none text-[9rem] font-medium leading-none tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.14)]"
+                    >
+                      {t.index}
+                    </span>
+                    <span className="relative grid size-11 place-items-center rounded-full border border-white/20 bg-black/60">
+                      <Icon className="size-[1.15rem] text-white" strokeWidth={1.4} />
+                    </span>
+                    <div className="relative">
+                      <p className="font-mono text-[0.7rem] tracking-[0.16em] text-white/45">STEP {t.index}</p>
+                      <h3 className="mt-2 text-[1.75rem] font-medium leading-tight tracking-[-0.02em] text-white">{t.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-white/60">{t.text.split(" — ")[0].split(". ")[0].replace(/\.$/, "")}.</p>
+                    </div>
+                  </article>
+                </RailItem>
+              );
+            })}
+          </Rail>
+        </div>
+
+        <div ref={ref} className="relative mt-16 max-md:hidden md:mt-24">
           {/* progress rail */}
           <div aria-hidden className="absolute left-0 right-0 top-0 hidden h-px bg-white/10 md:block">
             <motion.div style={{ scaleX: reduce ? 1 : scaleX }} className="h-px origin-left bg-gradient-to-r from-white/30 via-white to-white/30" />

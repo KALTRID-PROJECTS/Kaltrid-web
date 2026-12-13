@@ -69,8 +69,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Capability index */}
-      <nav aria-label="What we engineer" className="container-k relative mt-14 sm:mt-20 lg:mt-28">
+      {/* Capability index — desktop/tablet (mobile gets the photographic Solutions rail directly below) */}
+      <nav aria-label="What we engineer" className="container-k relative mt-20 hidden md:block lg:mt-28">
         <ul className="grid grid-cols-2 gap-px border-y border-white/[0.08] bg-white/[0.08] sm:grid-cols-3 xl:grid-cols-6">
           {solutions.map((s) => (
             <li key={s.slug} className="bg-black">
@@ -87,6 +87,7 @@ export function Hero() {
           ))}
         </ul>
       </nav>
+      <div className="h-14 md:hidden" aria-hidden />
     </section>
   );
 }
