@@ -14,26 +14,26 @@ Kaltrid Technologies designs and engineers custom software, digital platforms, b
 - Core Belief: "We don't build technology for the sake of technology. We engineer systems around the problems businesses actually face."
 
 ## Engineering Disciplines
-- [Custom Digital Platforms](https://kaltrid.com/solutions/custom-digital-platforms): Purpose-built web applications, portals, booking systems and multi-role platforms.
-- [Business Automation](https://kaltrid.com/solutions/business-automation): Event-driven workflow automation, document generation, approvals, notifications and scheduled reporting.
-- [Commerce Systems](https://kaltrid.com/solutions/commerce-systems): Connected headless/custom e-commerce storefronts, order management, unified inventory, payments and B2B ordering portals.
-- [AI-Powered Systems](https://kaltrid.com/solutions/ai-powered-systems): Practical AI workflows including document extraction, grounded internal knowledge assistants and customer triage with human oversight.
-- [Business Management Systems](https://kaltrid.com/solutions/business-management-systems): Custom operational dashboards, CRM pipelines, role-based internal tools and live visibility platforms.
-- [Digital Infrastructure](https://kaltrid.com/solutions/digital-infrastructure): API engineering, third-party system integrations, PostgreSQL/Supabase databases, cloud architecture and observability.
+- [Custom Digital Platforms](https://www.kaltrid.com/solutions/custom-digital-platforms): Purpose-built web applications, portals, booking systems and multi-role platforms.
+- [Business Automation](https://www.kaltrid.com/solutions/business-automation): Event-driven workflow automation, document generation, approvals, notifications and scheduled reporting.
+- [Commerce Systems](https://www.kaltrid.com/solutions/commerce-systems): Connected headless/custom e-commerce storefronts, order management, unified inventory, payments and B2B ordering portals.
+- [AI-Powered Systems](https://www.kaltrid.com/solutions/ai-powered-systems): Practical AI workflows including document extraction, grounded internal knowledge assistants and customer triage with human oversight.
+- [Business Management Systems](https://www.kaltrid.com/solutions/business-management-systems): Custom operational dashboards, CRM pipelines, role-based internal tools and live visibility platforms.
+- [Digital Infrastructure](https://www.kaltrid.com/solutions/digital-infrastructure): API engineering, third-party system integrations, PostgreSQL/Supabase databases, cloud architecture and observability.
 
 ## Regions Served
-- **Kerala & India:** [Kottakkal](https://kaltrid.com/locations/kottakkal), [Calicut (Kozhikode)](https://kaltrid.com/locations/calicut), [Kerala](https://kaltrid.com/locations/kerala)
-- **UAE & Full GCC:** [UAE (Dubai & Abu Dhabi)](https://kaltrid.com/locations/uae), [Saudi Arabia (Riyadh & Jeddah)](https://kaltrid.com/locations/saudi-arabia), [Qatar (Doha)](https://kaltrid.com/locations/qatar), [Kuwait](https://kaltrid.com/locations/kuwait), [Oman (Muscat)](https://kaltrid.com/locations/oman), [Bahrain (Manama)](https://kaltrid.com/locations/bahrain), [Full GCC](https://kaltrid.com/locations/gcc)
-- **North America:** [United States (USA)](https://kaltrid.com/locations/usa)
+- **Kerala & India:** [Kottakkal](https://www.kaltrid.com/locations/kottakkal), [Calicut (Kozhikode)](https://www.kaltrid.com/locations/calicut), [Kerala](https://www.kaltrid.com/locations/kerala)
+- **UAE & Full GCC:** [UAE (Dubai & Abu Dhabi)](https://www.kaltrid.com/locations/uae), [Saudi Arabia (Riyadh & Jeddah)](https://www.kaltrid.com/locations/saudi-arabia), [Qatar (Doha)](https://www.kaltrid.com/locations/qatar), [Kuwait](https://www.kaltrid.com/locations/kuwait), [Oman (Muscat)](https://www.kaltrid.com/locations/oman), [Bahrain (Manama)](https://www.kaltrid.com/locations/bahrain), [Full GCC](https://www.kaltrid.com/locations/gcc)
+- **North America:** [United States (USA)](https://www.kaltrid.com/locations/usa)
 
 ## Key Pages
-- [Home](https://kaltrid.com/)
-- [Solutions](https://kaltrid.com/solutions)
-- [Industries](https://kaltrid.com/industries)
-- [Our System](https://kaltrid.com/our-system)
-- [Locations](https://kaltrid.com/locations)
-- [Insights & Technical Guides](https://kaltrid.com/insights)
-- [Work](https://kaltrid.com/work)
-- [About Kaltrid](https://kaltrid.com/about)
-- [Contact](https://kaltrid.com/contact)
-- [Extended AI Reference](https://kaltrid.com/llms-full.txt)
+- [Home](https://www.kaltrid.com/)
+- [Solutions](https://www.kaltrid.com/solutions)
+- [Industries](https://www.kaltrid.com/industries)
+- [Our System](https://www.kaltrid.com/our-system)
+- [Locations](https://www.kaltrid.com/locations)
+- [Insights & Technical Guides](https://www.kaltrid.com/insights)
+- [Work](https://www.kaltrid.com/work)
+- [About Kaltrid](https://www.kaltrid.com/about)
+- [Contact](https://www.kaltrid.com/contact)
+- [Extended AI Reference](https://www.kaltrid.com/llms-full.txt)

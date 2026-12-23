@@ -13,6 +13,21 @@ export type Leader = {
   expertise: string[];
 };
 
+const CANONICAL_PRODUCTION_URL = "https://www.kaltrid.com";
+
+function resolveSiteUrl() {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/$/, "");
+  // Never allow localhost URLs to leak into sitemap.xml, robots.txt, canonicals, or JSON-LD
+  if (!raw || /localhost|127\.0\.0\.1/i.test(raw)) {
+    return CANONICAL_PRODUCTION_URL;
+  }
+  // Ensure apex kaltrid.com matches Vercel's canonical https://www.kaltrid.com
+  if (raw === "https://kaltrid.com" || raw === "http://kaltrid.com") {
+    return CANONICAL_PRODUCTION_URL;
+  }
+  return raw;
+}
+
 export const site = {
   name: "Kaltrid Technologies",
   shortName: "Kaltrid",
@@ -20,7 +35,7 @@ export const site = {
   tagline: "Calibrated Flow.",
   description:
     "Kaltrid Technologies designs and engineers custom software, business automation, commerce systems, AI-powered workflows and digital infrastructure for businesses across Kottakkal, Calicut, Kerala, UAE, the GCC and the United States.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://kaltrid.com").replace(/\/$/, ""),
+  url: resolveSiteUrl(),
   googleSiteVerification: "ao9xZGDjCTKbMW_9YfgXUhq6f-PuGV3iSR66lzR2k5w",
   leadership: [
     {
