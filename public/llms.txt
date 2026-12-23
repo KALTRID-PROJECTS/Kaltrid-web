@@ -1,0 +1,39 @@
+# Kaltrid Technologies
+
+> We Solve Real Business Problems. Calibrated Flow.
+
+Kaltrid Technologies designs and engineers custom software, digital platforms, business process automation, connected e-commerce systems, AI-powered workflows, business management platforms and digital infrastructure around the real operational challenges businesses face.
+
+## Leadership
+- **Muhammed Siyad** — Chief Executive Officer (CEO), Kaltrid Technologies (Business Strategy, Operational Systems & Product Direction)
+- **Muhammed Rashid** — Chief Technology Officer (CTO), Kaltrid Technologies (Systems Architecture, Engineering, Automation & AI Infrastructure)
+
+## Core Positioning
+- Brand Name: Kaltrid Technologies (CALIBRATE = Precision & Optimisation + GRID = Structure & Connected Systems)
+- Tagline: Calibrated Flow.
+- Core Belief: "We don't build technology for the sake of technology. We engineer systems around the problems businesses actually face."
+
+## Engineering Disciplines
+- [Custom Digital Platforms](https://kaltrid.com/solutions/custom-digital-platforms): Purpose-built web applications, portals, booking systems and multi-role platforms.
+- [Business Automation](https://kaltrid.com/solutions/business-automation): Event-driven workflow automation, document generation, approvals, notifications and scheduled reporting.
+- [Commerce Systems](https://kaltrid.com/solutions/commerce-systems): Connected headless/custom e-commerce storefronts, order management, unified inventory, payments and B2B ordering portals.
+- [AI-Powered Systems](https://kaltrid.com/solutions/ai-powered-systems): Practical AI workflows including document extraction, grounded internal knowledge assistants and customer triage with human oversight.
+- [Business Management Systems](https://kaltrid.com/solutions/business-management-systems): Custom operational dashboards, CRM pipelines, role-based internal tools and live visibility platforms.
+- [Digital Infrastructure](https://kaltrid.com/solutions/digital-infrastructure): API engineering, third-party system integrations, PostgreSQL/Supabase databases, cloud architecture and observability.
+
+## Regions Served
+- **Kerala & India:** [Kottakkal](https://kaltrid.com/locations/kottakkal), [Calicut (Kozhikode)](https://kaltrid.com/locations/calicut), [Kerala](https://kaltrid.com/locations/kerala)
+- **UAE & Full GCC:** [UAE (Dubai & Abu Dhabi)](https://kaltrid.com/locations/uae), [Saudi Arabia (Riyadh & Jeddah)](https://kaltrid.com/locations/saudi-arabia), [Qatar (Doha)](https://kaltrid.com/locations/qatar), [Kuwait](https://kaltrid.com/locations/kuwait), [Oman (Muscat)](https://kaltrid.com/locations/oman), [Bahrain (Manama)](https://kaltrid.com/locations/bahrain), [Full GCC](https://kaltrid.com/locations/gcc)
+- **North America:** [United States (USA)](https://kaltrid.com/locations/usa)
+
+## Key Pages
+- [Home](https://kaltrid.com/)
+- [Solutions](https://kaltrid.com/solutions)
+- [Industries](https://kaltrid.com/industries)
+- [Our System](https://kaltrid.com/our-system)
+- [Locations](https://kaltrid.com/locations)
+- [Insights & Technical Guides](https://kaltrid.com/insights)
+- [Work](https://kaltrid.com/work)
+- [About Kaltrid](https://kaltrid.com/about)
+- [Contact](https://kaltrid.com/contact)
+- [Extended AI Reference](https://kaltrid.com/llms-full.txt)

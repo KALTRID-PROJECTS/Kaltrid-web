@@ -5,11 +5,21 @@ import { CloudImage } from "@/components/media/CloudImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { LogoFull } from "@/components/brand/Logo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Kaltrid Technologies — Leadership & Philosophy",
   description:
-    "Kaltrid Technologies — Calibrated Flow. Technology engineered with precision, structure and purpose around the real problems businesses face.",
+    "Led by CEO Muhammed Siyad and CTO Muhammed Rashid, Kaltrid Technologies engineers custom software, automation, commerce and AI systems across Kottakkal, Calicut, Kerala, UAE, the GCC and the USA.",
+  keywords: [
+    "Kaltrid Technologies",
+    "Muhammed Siyad CEO",
+    "Muhammed Rashid CTO",
+    "Calibrated Flow",
+    "custom software engineering Kerala UAE GCC USA",
+  ],
   alternates: { canonical: "/about" },
 };
 
@@ -39,6 +49,12 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <PageHeader
         label="About Kaltrid"
         title={
@@ -104,6 +120,50 @@ export default function AboutPage() {
               <BrandEquation />
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      {/* Leadership */}
+      <section id="leadership" className="border-b border-white/[0.07] py-20 md:py-28">
+        <div className="container-k">
+          <Reveal>
+            <p className="label-k">Leadership</p>
+            <h2 className="display-md mt-4 max-w-2xl text-white">
+              Strategy and engineering, led directly by the founders.
+            </h2>
+          </Reveal>
+
+          <ul className="mt-14 grid gap-px overflow-hidden border border-white/[0.08] bg-white/[0.08] md:grid-cols-2">
+            {site.leadership.map((leader, idx) => (
+              <li key={leader.id} id={leader.id} className="bg-black p-8 md:p-10">
+                <Reveal delay={idx * 0.08}>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-white/60">
+                      {leader.shortRole}
+                    </span>
+                    <span className="font-mono text-xs text-grey">0{idx + 1}</span>
+                  </div>
+                  <h3 className="mt-5 text-2xl font-medium tracking-[-0.02em] text-white sm:text-3xl">
+                    {leader.name}
+                  </h3>
+                  <p className="mt-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-grey">
+                    {leader.role}
+                  </p>
+                  <p className="mt-5 max-w-lg text-[0.95rem] leading-[1.72] text-white/75">{leader.bio}</p>
+                  <ul className="mt-7 flex flex-wrap gap-2 border-t border-white/[0.08] pt-6">
+                    {leader.expertise.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-white/12 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-white/55"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

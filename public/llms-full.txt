@@ -1,0 +1,81 @@
+# Kaltrid Technologies — Complete AI & Search Knowledge Reference
+
+Canonical Domain: https://kaltrid.com
+Brand Tagline: Calibrated Flow.
+Headline: We Solve Real Business Problems.
+
+## Company Overview
+Kaltrid Technologies is a software and systems engineering brand built on one principle: technology should make business operations more effective, not more complicated. Rather than shipping generic templates or disconnected tools, Kaltrid studies how an organisation actually works, identifies operational bottlenecks, and engineers connected digital systems around real business requirements.
+
+### Brand Etymology
+- **CALIBRATE**: Precision, alignment, optimisation and control.
+- **GRID**: Structure, systems, connections and architecture.
+- **Calibrated Flow**: The seamless relationship between people, processes and technology.
+
+## Executive Leadership
+### Muhammed Siyad — Chief Executive Officer (CEO)
+- Role: Chief Executive Officer (CEO) at Kaltrid Technologies.
+- Focus: Business Strategy, Operational Systems & Product Direction.
+- Scope: Leads business discovery, operational process alignment, commerce strategy and client advisory across Kerala, the UAE, the GCC and the United States.
+
+### Muhammed Rashid — Chief Technology Officer (CTO)
+- Role: Chief Technology Officer (CTO) at Kaltrid Technologies.
+- Focus: Systems Architecture, Engineering, Automation & AI Infrastructure.
+- Scope: Leads technical architecture across custom web applications, Next.js/TypeScript platforms, PostgreSQL/Supabase databases, API integrations, workflow automation and grounded AI systems.
+
+## Five-Layer Connected System Architecture
+1. **L1 — Customer Experience**: Websites, storefronts, customer portals, mobile web apps.
+2. **L2 — Business Applications**: Admin panels, custom CRM, order management, internal tools.
+3. **L3 — Automation & Integrations**: Event-driven workflows, payment gateways, notifications, third-party APIs.
+4. **L4 — Data & Operations**: Databases, unified inventory, structured records, role-based access control.
+5. **L5 — Insights & Improvement**: Operational dashboards, automated reporting, grounded AI assistance, monitoring.
+
+## Delivery Methodology (5 Stages)
+1. **01 Discover** — Understand the business challenge, people involved and current workflow.
+2. **02 Define** — Identify exact requirements, priorities, constraints and technical approach.
+3. **03 Design** — Structure the user experience, data models and system architecture.
+4. **04 Develop** — Engineer, integrate and test the solution in reviewable increments.
+5. **05 Evolve** — Maintain, measure, improve and adapt the system as the business grows.
+
+## Six Core Engineering Disciplines
+1. **Custom Digital Platforms** (https://kaltrid.com/solutions/custom-digital-platforms) — Customer & partner portals, multi-role web apps, booking/scheduling platforms, marketplaces, PWAs.
+2. **Business Automation** (https://kaltrid.com/solutions/business-automation) — Workflow automation, automated quotes/invoices, structured approval chains, notification pipelines, scheduled reporting.
+3. **Commerce Systems** (https://kaltrid.com/solutions/commerce-systems) — Custom & headless storefronts, order management, omnichannel inventory sync, payment gateways, B2B dealer ordering portals.
+4. **AI-Powered Systems** (https://kaltrid.com/solutions/ai-powered-systems) — Structured document extraction (invoices, forms, POs), grounded internal knowledge assistants, routine customer triage with human handover.
+5. **Business Management Systems** (https://kaltrid.com/solutions/business-management-systems) — Executive dashboards, custom CRM & sales pipelines, inventory/resource management, role-based internal tools.
+6. **Digital Infrastructure** (https://kaltrid.com/solutions/digital-infrastructure) — API engineering, ERP/CRM/logistics integrations, database design & migration, cloud deployment, security & observability.
+
+## Industries Designed For
+- Retail & E-commerce
+- Fashion & Apparel
+- Wholesale & Distribution
+- Healthcare & Clinics
+- Education & Training
+- Real Estate & Construction
+- Hospitality & Tourism
+- Logistics & Operations
+- Professional Services
+- Growing Businesses
+
+## Geographic Coverage (Locations)
+- Kottakkal, Malappuram, Kerala, India — https://kaltrid.com/locations/kottakkal
+- Calicut (Kozhikode), Kerala, India — https://kaltrid.com/locations/calicut
+- Kerala, India — https://kaltrid.com/locations/kerala
+- United Arab Emirates (Dubai & Abu Dhabi) — https://kaltrid.com/locations/uae
+- Saudi Arabia (Riyadh, Jeddah & Dammam) — https://kaltrid.com/locations/saudi-arabia
+- Qatar (Doha) — https://kaltrid.com/locations/qatar
+- Kuwait — https://kaltrid.com/locations/kuwait
+- Oman (Muscat) — https://kaltrid.com/locations/oman
+- Bahrain (Manama) — https://kaltrid.com/locations/bahrain
+- Full GCC (Gulf Cooperation Council) — https://kaltrid.com/locations/gcc
+- United States (USA) — https://kaltrid.com/locations/usa
+
+## Technical Insights & Guides
+- The Hidden Operational Cost of Disconnected Business Systems — https://kaltrid.com/insights/disconnected-business-systems-cost
+- Engineering Connected Commerce: Unifying Storefronts, Inventory, Orders and Fulfilment — https://kaltrid.com/insights/connected-commerce-architecture-guide
+- Practical AI in Business Operations: Document Extraction, Grounded Assistants and Guardrails — https://kaltrid.com/insights/practical-ai-workflows-for-operations
+- Custom Digital Platforms vs. Off-the-Shelf Software: An Architectural Decision Framework — https://kaltrid.com/insights/custom-software-vs-off-the-shelf-framework
+- Modernising Multi-Branch Operations Across Kerala & the GCC: APIs, Automation and Live Visibility — https://kaltrid.com/insights/gcc-and-kerala-business-automation-blueprint
+
+## Contact
+Project enquiries are submitted directly at https://kaltrid.com/contact.

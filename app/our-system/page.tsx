@@ -5,6 +5,8 @@ import { ProcessTimeline } from "@/components/home/ProcessTimeline";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Our System",
@@ -39,6 +41,12 @@ const principles = [
 export default function OurSystemPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Our System", path: "/our-system" },
+        ])}
+      />
       <PageHeader
         label="Our System"
         title={

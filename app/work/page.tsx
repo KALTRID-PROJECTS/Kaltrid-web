@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ProjectGrid, WorkCapabilities } from "@/components/work/WorkShowcase";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { getProjects } from "@/lib/projects";
 
 export const revalidate = 300;
@@ -18,6 +20,12 @@ export default async function WorkPage() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Work", path: "/work" },
+        ])}
+      />
       <PageHeader
         label="Work"
         title={

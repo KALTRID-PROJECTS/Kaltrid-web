@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { LogoFull } from "@/components/brand/Logo";
 import { nav, site } from "@/lib/site";
 import { solutions, industries } from "@/lib/content";
+import { locations } from "@/lib/locations";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -43,6 +44,8 @@ export function Footer() {
                   {n.label}
                 </FooterLink>
               ))}
+              <FooterLink href="/insights">Insights</FooterLink>
+              <FooterLink href="/locations">Locations</FooterLink>
             </FooterCol>
             <FooterCol title="Solutions">
               {solutions.map((s) => (
@@ -80,7 +83,24 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-6 border-t border-white/[0.07] pt-8 text-xs text-grey md:flex-row md:items-center md:justify-between">
+        {/* Regions served — clean internal link architecture for regional discovery */}
+        <div className="mt-16 border-t border-white/[0.07] pt-8">
+          <p className="label-k mb-4 text-white/60">Regions we serve</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2.5">
+            {locations.map((loc) => (
+              <li key={loc.slug}>
+                <Link
+                  href={`/locations/${loc.slug}`}
+                  className="text-xs text-grey transition-colors duration-300 hover:text-white"
+                >
+                  {loc.shortName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-6 border-t border-white/[0.07] pt-8 text-xs text-grey md:flex-row md:items-center md:justify-between">
           <p>© {year} Kaltrid Technologies. All rights reserved.</p>
           <p className="label-k order-first md:order-none">Calibrated Flow.</p>
           <div className="flex gap-6">

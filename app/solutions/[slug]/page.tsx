@@ -6,6 +6,8 @@ import { CloudImage } from "@/components/media/CloudImage";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { getSolution, solutions } from "@/lib/content";
 
 export function generateStaticParams() {
@@ -19,7 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: solution.seo.title,
     description: solution.seo.description,
+    keywords: [...solution.tags, ...solution.stack, solution.title, "Kaltrid Technologies", "Kerala", "UAE", "GCC", "USA"],
     alternates: { canonical: `/solutions/${solution.slug}` },
+    openGraph: {
+      title: `${solution.seo.title} — Kaltrid Technologies`,
+      description: solution.seo.description,
+      url: `/solutions/${solution.slug}`,
+    },
   };
 }
 
@@ -33,6 +41,16 @@ export default async function SolutionDetailPage({ params }: { params: Promise<{
 
   return (
     <>
+      <JsonLd
+        data={[
+          serviceJsonLd(solution),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Solutions", path: "/solutions" },
+            { name: solution.title, path: `/solutions/${solution.slug}` },
+          ]),
+        ]}
+      />
       <section className="relative overflow-hidden border-b border-white/[0.07] pb-16 pt-28 md:pb-24 md:pt-40">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="grid-bg absolute inset-0 opacity-60" />

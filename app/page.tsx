@@ -13,15 +13,37 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 import { ProjectGrid, WorkCapabilities } from "@/components/work/WorkShowcase";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqJsonLd } from "@/lib/seo";
 import { getProjects } from "@/lib/projects";
 
 export const revalidate = 300;
+
+const homeFaqs = [
+  {
+    q: "What does Kaltrid Technologies build?",
+    a: "Kaltrid Technologies designs and engineers six connected disciplines: custom digital platforms, business process automation, connected e-commerce systems, practical AI-powered workflows, business management systems (dashboards, CRM and internal tools) and digital infrastructure (APIs, databases and cloud architecture).",
+  },
+  {
+    q: "Who are the CEO and CTO of Kaltrid Technologies?",
+    a: "Kaltrid Technologies is led by Chief Executive Officer (CEO) Muhammed Siyad and Chief Technology Officer (CTO) Muhammed Rashid.",
+  },
+  {
+    q: "Which locations does Kaltrid Technologies serve?",
+    a: "Kaltrid Technologies serves businesses across Kottakkal, Calicut (Kozhikode) and Kerala in India; across the UAE (Dubai & Abu Dhabi), Saudi Arabia, Qatar, Kuwait, Oman and Bahrain throughout the GCC; and across the United States.",
+  },
+  {
+    q: "What does Calibrated Flow mean?",
+    a: "Kaltrid combines Calibrate (precision, alignment and optimisation) with Grid (structure and connected systems). Calibrated Flow represents the seamless relationship between people, processes and technology.",
+  },
+];
 
 export default async function HomePage() {
   const projects = await getProjects();
 
   return (
     <>
+      <JsonLd data={faqJsonLd(homeFaqs)} />
       <Hero />
       <Problem />
       <Thinking />
